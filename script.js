@@ -21,3 +21,11 @@ if(heroVisual&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduc
   heroVisual.addEventListener('pointermove',e=>{const r=heroVisual.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;heroVisual.style.setProperty('--tilt-x',(-y*3)+'deg');heroVisual.style.setProperty('--tilt-y',(x*4)+'deg')});
   heroVisual.addEventListener('pointerleave',()=>{heroVisual.style.setProperty('--tilt-x','0deg');heroVisual.style.setProperty('--tilt-y','0deg')});
 }
+
+// Ensure the full 3D Atelier link navigates reliably on touch devices.
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href="./experience.html"],a[href="experience.html"]');
+  if(!link)return;
+  event.preventDefault();
+  window.location.assign(new URL('./experience.html',window.location.href).href);
+},true);
