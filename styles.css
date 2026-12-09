@@ -83,3 +83,11 @@ footer{position:relative;z-index:1;background:#080807ed}
 @media(max-width:800px){.edge-rail{display:none}.scroll-progress{width:2px}.hero-visual img{width:74%;aspect-ratio:4/5;height:auto;max-height:410px}.watch-img,.watch-img.offset{height:auto;aspect-ratio:4/5}.craft-photo{height:auto;aspect-ratio:4/5}.cards{gap:28px}.watch-meta{min-height:76px}}
 @media(max-width:420px){.hero-visual img{width:78%;max-height:350px}.watch-img,.watch-img.offset{aspect-ratio:4/5}}
 @media(prefers-reduced-motion:reduce){.ambient-dust{animation:none!important}.reveal{filter:none;transform:none}}
+
+.edge-left i{animation:railPulse 5s ease-in-out infinite}
+.edge-right i{animation:railPulse 6s ease-in-out infinite reverse}
+.edge-left span,.edge-right span{animation:railFloat 9s ease-in-out infinite alternate}
+@keyframes railPulse{0%,100%{opacity:.3;transform:scaleY(.72)}50%{opacity:1;transform:scaleY(1.12)}}
+@keyframes railFloat{to{translate:0 -13px}}
+.hero-visual img{transform:rotateY(calc(-5deg + var(--tilt-y,0deg))) rotateX(calc(2deg + var(--tilt-x,0deg)))}
+@media(prefers-reduced-motion:reduce){.edge-left i,.edge-right i,.edge-left span,.edge-right span{animation:none!important}}
