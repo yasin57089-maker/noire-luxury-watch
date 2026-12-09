@@ -1,4 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js';
 
 const canvas = document.querySelector('#watch-canvas');
 if (canvas) {
@@ -11,23 +12,32 @@ if (canvas) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMappingExposure = 1.45;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const environment = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(environment, 0.04).texture;
+  environment.dispose();
+  pmrem.dispose();
 
-  scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+  scene.add(new THREE.AmbientLight(0xffffff, 1.5));
   const key = new THREE.DirectionalLight(0xffe0ae, 3.2);
   key.position.set(4, 5, 6); scene.add(key);
   const rim = new THREE.DirectionalLight(0xc28d48, 2.5);
   rim.position.set(-5, 1, -3); scene.add(rim);
   const softbox = new THREE.PointLight(0xfff0d5, 22, 18);
   softbox.position.set(-3, 2, 5); scene.add(softbox);
-  const edgeLight = new THREE.PointLight(0xc18b45, 15, 16);
+  const edgeLight = new THREE.PointLight(0xc18b45, 24, 18);
   edgeLight.position.set(4, -3, -2); scene.add(edgeLight);
+  const frontFill = new THREE.DirectionalLight(0xffffff, 2.2);
+  frontFill.position.set(-1, -2, 7); scene.add(frontFill);
+  const topStrip = new THREE.DirectionalLight(0xffd99a, 3.5);
+  topStrip.position.set(0, 8, 3); scene.add(topStrip);
 
   const watch = new THREE.Group();
   scene.add(watch);
-  const gold = new THREE.MeshStandardMaterial({ color: 0xb99155, metalness: .88, roughness: .24 });
-  const darkGold = new THREE.MeshStandardMaterial({ color: 0x594326, metalness: .8, roughness: .3 });
-  const steel = new THREE.MeshStandardMaterial({ color: 0x242321, metalness: .86, roughness: .22 });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xd2ad70, metalness: .82, roughness: .2, envMapIntensity: 1.8 });
+  const darkGold = new THREE.MeshStandardMaterial({ color: 0x76572e, metalness: .78, roughness: .24, envMapIntensity: 1.5 });
+  const steel = new THREE.MeshStandardMaterial({ color: 0x343331, metalness: .78, roughness: .2, envMapIntensity: 1.7 });
   const dialMat = new THREE.MeshStandardMaterial({ color: 0x101112, metalness: .35, roughness: .32 });
   const handMat = new THREE.MeshStandardMaterial({ color: 0xe2c28d, metalness: .7, roughness: .2 });
   const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .08, transparent: true, opacity: .12, clearcoat: 1 });
