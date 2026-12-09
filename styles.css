@@ -5,3 +5,32 @@
 .experience{display:grid;grid-template-columns:.8fr 1.2fr;gap:5%;align-items:center;background:#0a0a09;min-height:650px}.experience-copy h2{font:400 clamp(52px,6vw,78px)/.9 var(--serif);margin:28px 0}.experience-copy>p:not(.gold){max-width:360px;color:var(--muted);font-size:12px;line-height:2}.drag-hint{display:inline-block;margin-top:28px;color:var(--gold);font-size:8px;letter-spacing:.18em}.watch-stage{height:540px;position:relative;border:1px solid #c9a66b20;background:radial-gradient(ellipse at center,#29221855,transparent 60%);overflow:hidden}.watch-stage canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.watch-stage canvas:active{cursor:grabbing}.stage-caption{position:absolute;bottom:18px;left:20px;color:#a99b80;font-size:8px;letter-spacing:.2em;pointer-events:none}
 @media(max-width:800px){.experience{grid-template-columns:1fr;gap:25px}.watch-stage{height:430px}.experience-copy h2{font-size:65px}}
 @media(prefers-reduced-motion:reduce){.watch-stage canvas{cursor:default}}
+
+
+/* NOIRÉ editorial atmosphere */
+body{background:#080807}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 78% 16%,rgba(166,125,62,.12),transparent 30%),radial-gradient(ellipse at 12% 70%,rgba(95,77,49,.09),transparent 34%),linear-gradient(125deg,#080807,#0c0c0b 48%,#080807)}
+.ambient-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;perspective:900px;opacity:.72}
+.ambient-core{position:absolute;width:min(58vw,720px);aspect-ratio:1;border-radius:50%;right:-12%;top:12%;background:radial-gradient(circle at 35% 35%,rgba(220,185,122,.13),rgba(105,77,39,.045) 34%,transparent 68%);filter:blur(3px);animation:coreDrift 18s ease-in-out infinite alternate}
+.ambient-orbit{position:absolute;border:1px solid rgba(201,166,107,.12);border-radius:50%;transform-style:preserve-3d;box-shadow:0 0 35px rgba(201,166,107,.035),inset 0 0 30px rgba(201,166,107,.025)}
+.orbit-one{width:min(54vw,680px);height:min(54vw,680px);right:-8%;top:10%;transform:rotateX(68deg) rotateZ(-24deg);animation:orbitFloat 28s linear infinite}
+.orbit-two{width:min(39vw,490px);height:min(39vw,490px);right:0;top:19%;transform:rotateX(72deg) rotateZ(34deg);border-color:rgba(201,166,107,.08);animation:orbitFloat 36s linear infinite reverse}
+.ambient-dust{position:absolute;inset:0;opacity:.32;background-image:radial-gradient(1px 1px at 12% 18%,#d6b77d 50%,transparent 100%),radial-gradient(1px 1px at 72% 42%,#d6b77d 50%,transparent 100%),radial-gradient(1px 1px at 42% 76%,#d6b77d 50%,transparent 100%),radial-gradient(1px 1px at 88% 82%,#d6b77d 50%,transparent 100%);background-size:310px 270px;animation:dustDrift 34s linear infinite}
+@keyframes coreDrift{to{transform:translate3d(-5%,7%,0) scale(1.08)}}
+@keyframes orbitFloat{to{rotate:0 0 1 360deg}}
+@keyframes dustDrift{to{background-position:180px -160px}}
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;width:50vw;height:50vw;max-width:700px;max-height:700px;right:4%;top:15%;border-radius:50%;border:1px solid rgba(201,166,107,.09);box-shadow:0 0 0 32px rgba(201,166,107,.018),0 0 0 74px rgba(201,166,107,.012),inset 0 0 90px rgba(201,166,107,.025);transform:rotateX(62deg) rotateZ(-18deg);pointer-events:none}
+.hero-actions{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.secondary-link{color:#c7b18d}
+.hero-visual img{box-shadow:0 35px 110px #000,0 0 55px rgba(201,166,107,.09)}
+.watch-img{border:1px solid rgba(201,166,107,.09)}
+.watch-card{transition:transform .5s ease}
+.watch-card:hover{transform:translateY(-5px)}
+.section-head{position:relative}
+.experience{background:linear-gradient(115deg,rgba(18,17,15,.94),rgba(8,8,7,.9))}
+.watch-stage{background:radial-gradient(ellipse at 50% 45%,rgba(201,166,107,.13),rgba(52,42,28,.15) 28%,transparent 68%),linear-gradient(145deg,#15130f,#090909 68%);box-shadow:inset 0 0 90px rgba(201,166,107,.045),0 25px 80px #0008}
+.stage-open{position:absolute;right:18px;bottom:17px;color:var(--gold);font-size:8px;letter-spacing:.16em;border-bottom:1px solid var(--line);padding-bottom:7px}
+footer{background:#080807}
+@media(max-width:800px){.ambient-core{width:95vw;right:-35%;top:22%}.orbit-one{width:88vw;height:88vw;right:-25%;top:23%}.orbit-two{width:66vw;height:66vw;right:-12%;top:29%}.hero:before{width:100vw;height:100vw;right:-24%;top:48%}.hero-actions{gap:12px;align-items:flex-start;flex-direction:column}.stage-open{right:12px;bottom:12px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.ambient-core,.ambient-orbit,.ambient-dust{animation:none!important}}
