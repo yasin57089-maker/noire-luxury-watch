@@ -99,7 +99,6 @@ if (canvas) {
     watch.rotation.x+=(targetX-watch.rotation.x)*.045;
     renderer.render(scene,camera);
   }
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) animate();
-  else renderer.render(scene,camera);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)animate()});
+  animate();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else animate()});
 }
