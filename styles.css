@@ -8,7 +8,7 @@
 
 
 /* NOIRÉ editorial atmosphere */
-body{background:#080807}
+body{background:#080807;position:relative;isolation:isolate}
 body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 78% 16%,rgba(166,125,62,.12),transparent 30%),radial-gradient(ellipse at 12% 70%,rgba(95,77,49,.09),transparent 34%),linear-gradient(125deg,#080807,#0c0c0b 48%,#080807)}
 .ambient-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;perspective:900px;opacity:.72}
 .ambient-core{position:absolute;width:min(58vw,720px);aspect-ratio:1;border-radius:50%;right:-12%;top:12%;background:radial-gradient(circle at 35% 35%,rgba(220,185,122,.13),rgba(105,77,39,.045) 34%,transparent 68%);filter:blur(3px);animation:coreDrift 18s ease-in-out infinite alternate}
