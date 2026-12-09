@@ -52,13 +52,13 @@ if (canvas) {
   cylinder(watch, 1.27, .018, glass, 0, 0, .37);
 
   // Sculpted lugs and three-piece bracelet links
+  for (const y of [-1.78,1.78]) {
+    const lug = new THREE.Mesh(new THREE.BoxGeometry(1.02,.62,.24), steel);
+    lug.position.set(0,y,.015); watch.add(lug);
+    const lugCap = new THREE.Mesh(new THREE.BoxGeometry(.82,.54,.07), gold);
+    lugCap.position.set(0,y,.16); watch.add(lugCap);
+  }
   for (const side of [-1,1]) {
-    for (const y of [-1.78,1.78]) {
-      const lug = new THREE.Mesh(new THREE.BoxGeometry(1.02,.62,.24), steel);
-      lug.position.set(0,y,.015); watch.add(lug);
-      const lugCap = new THREE.Mesh(new THREE.BoxGeometry(.82,.54,.07), gold);
-      lugCap.position.set(0,y,.16); watch.add(lugCap);
-    }
     for (let i=0;i<8;i++) {
       const y = side*(2.04+i*.34);
       const centerLink = new THREE.Mesh(new THREE.BoxGeometry(.46,.31,.17), gold);
@@ -138,8 +138,8 @@ if (canvas) {
   let raf=0;
   function animate(){
     raf=requestAnimationFrame(animate);
-    if(!dragging){targetY+=.004;}
-    secondsHand.rotation.z=-performance.now()*.00105;
+    if(!dragging){targetY+=.0015;}
+    secondsHand.rotation.z=-performance.now()*.00010472;
     watch.rotation.y+=(targetY-watch.rotation.y)*.045;
     watch.rotation.x+=(targetX-watch.rotation.x)*.045;
     renderer.render(scene,camera);
