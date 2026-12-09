@@ -18,6 +18,10 @@ if (canvas) {
   key.position.set(4, 5, 6); scene.add(key);
   const rim = new THREE.DirectionalLight(0xc28d48, 2.5);
   rim.position.set(-5, 1, -3); scene.add(rim);
+  const softbox = new THREE.PointLight(0xfff0d5, 22, 18);
+  softbox.position.set(-3, 2, 5); scene.add(softbox);
+  const edgeLight = new THREE.PointLight(0xc18b45, 15, 16);
+  edgeLight.position.set(4, -3, -2); scene.add(edgeLight);
 
   const watch = new THREE.Group();
   scene.add(watch);
@@ -36,6 +40,10 @@ if (canvas) {
   cylinder(watch, 1.52, .32, steel);
   cylinder(watch, 1.43, .13, gold, 0, 0, .19);
   cylinder(watch, 1.34, .08, darkGold, 0, 0, .27);
+  const outerBezel = new THREE.Mesh(new THREE.TorusGeometry(1.405,.045,16,120),gold);
+  outerBezel.position.z=.31; watch.add(outerBezel);
+  const innerBezel = new THREE.Mesh(new THREE.TorusGeometry(1.235,.012,8,120),darkGold);
+  innerBezel.position.z=.405; watch.add(innerBezel);
   cylinder(watch, 1.29, .06, dialMat, 0, 0, .32);
   cylinder(watch, 1.27, .018, glass, 0, 0, .37);
 
@@ -69,6 +77,12 @@ if (canvas) {
   }
   hand(.77,.075,-.72,handMat,.46);
   hand(1.02,.038,1.35,gold,.49);
+  const secondsHand = new THREE.Group();
+  const secondsBlade = new THREE.Mesh(new THREE.BoxGeometry(.018,.98,.018),handMat);
+  secondsBlade.position.y=.48; secondsBlade.position.z=.515; secondsHand.add(secondsBlade);
+  const secondsCounter = new THREE.Mesh(new THREE.SphereGeometry(.035,16,12),gold);
+  secondsCounter.position.set(0,-.16,.515); secondsHand.add(secondsCounter);
+  watch.add(secondsHand);
   const pin=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.06,32),gold);
   pin.rotation.x=Math.PI/2; pin.position.z=.53; watch.add(pin);
   // Subtle dial lettering
@@ -95,6 +109,7 @@ if (canvas) {
   function animate(){
     raf=requestAnimationFrame(animate);
     if(!dragging){targetY+=.004;}
+    secondsHand.rotation.z=-performance.now()*.00105;
     watch.rotation.y+=(targetY-watch.rotation.y)*.045;
     watch.rotation.x+=(targetX-watch.rotation.x)*.045;
     renderer.render(scene,camera);
