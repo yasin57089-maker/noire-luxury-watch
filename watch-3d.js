@@ -47,22 +47,31 @@ if (canvas) {
   cylinder(watch, 1.29, .06, dialMat, 0, 0, .32);
   cylinder(watch, 1.27, .018, glass, 0, 0, .37);
 
-  // Lugs and bracelet links
+  // Sculpted lugs and three-piece bracelet links
   for (const side of [-1,1]) {
-    for (const y of [-1.8,1.8]) {
-      const lug = new THREE.Mesh(new THREE.BoxGeometry(.52,.65,.23), steel);
-      lug.position.set(0,y,.02); watch.add(lug);
-      const lugCap = new THREE.Mesh(new THREE.BoxGeometry(.4,.58,.07), gold);
-      lugCap.position.set(0,y,.15); watch.add(lugCap);
+    for (const y of [-1.78,1.78]) {
+      const lug = new THREE.Mesh(new THREE.BoxGeometry(1.02,.62,.24), steel);
+      lug.position.set(0,y,.015); watch.add(lug);
+      const lugCap = new THREE.Mesh(new THREE.BoxGeometry(.82,.54,.07), gold);
+      lugCap.position.set(0,y,.16); watch.add(lugCap);
     }
-    for (let i=0;i<7;i++) {
-      const link = new THREE.Mesh(new THREE.BoxGeometry(.72,.34,.16), i%2?steel:darkGold);
-      link.position.set(0,side*(2.12+i*.34),-.02); watch.add(link);
+    for (let i=0;i<8;i++) {
+      const y = side*(2.04+i*.34);
+      const centerLink = new THREE.Mesh(new THREE.BoxGeometry(.46,.31,.17), gold);
+      centerLink.position.set(0,y,-.015); watch.add(centerLink);
+      for (const x of [-.39,.39]) {
+        const sideLink = new THREE.Mesh(new THREE.BoxGeometry(.31,.31,.15), i%2?steel:darkGold);
+        sideLink.position.set(x,y,-.025); watch.add(sideLink);
+      }
     }
   }
   // Crown
   const crown = new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.36,32), gold);
   crown.rotation.z=Math.PI/2; crown.position.set(1.58,0,0); watch.add(crown);
+  for(let i=0;i<7;i++){
+    const groove=new THREE.Mesh(new THREE.TorusGeometry(.185,.012,8,32),darkGold);
+    groove.rotation.y=Math.PI/2; groove.position.set(1.58+(i-3)*.045,0,0); watch.add(groove);
+  }
   // Hour indices and minute markers
   for(let i=0;i<60;i++){
     const a=i*Math.PI/30, major=i%5===0;
@@ -85,7 +94,24 @@ if (canvas) {
   watch.add(secondsHand);
   const pin=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.06,32),gold);
   pin.rotation.x=Math.PI/2; pin.position.z=.53; watch.add(pin);
-  // Subtle dial lettering
+  // Restrained signature dial typography
+  const dialCanvas=document.createElement('canvas');
+  dialCanvas.width=512; dialCanvas.height=256;
+  const ctx=dialCanvas.getContext('2d');
+  ctx.clearRect(0,0,512,256);
+  ctx.textAlign='center'; ctx.fillStyle='#d4b77f';
+  ctx.font='500 43px Georgia'; ctx.fillText('NOIRÉ',256,105);
+  ctx.fillStyle='#a78b5d'; ctx.font='18px Arial'; ctx.letterSpacing='5px';
+  ctx.fillText('SIGNATURE',256,139);
+  const dialTexture=new THREE.CanvasTexture(dialCanvas);
+  dialTexture.colorSpace=THREE.SRGBColorSpace;
+  const lettering=new THREE.Mesh(new THREE.PlaneGeometry(.92,.46),new THREE.MeshBasicMaterial({map:dialTexture,transparent:true,depthWrite:false}));
+  lettering.position.set(0,.67,.425); watch.add(lettering);
+  // Framed date aperture at three o'clock
+  const dateFrame=new THREE.Mesh(new THREE.BoxGeometry(.31,.25,.035),gold);
+  dateFrame.position.set(.88,.02,.43); watch.add(dateFrame);
+  const dateFace=new THREE.Mesh(new THREE.BoxGeometry(.25,.19,.025),new THREE.MeshStandardMaterial({color:0xe8dfcd,roughness:.6}));
+  dateFace.position.set(.88,.02,.455); watch.add(dateFace);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(.91,.008,8,100),darkGold);
   ring.position.z=.41; watch.add(ring);
 
