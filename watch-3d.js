@@ -75,7 +75,8 @@ if (canvas) {
   const ring=new THREE.Mesh(new THREE.TorusGeometry(.91,.008,8,100),darkGold);
   ring.position.z=.41; watch.add(ring);
 
-  watch.scale.setScalar(.62);\n  watch.rotation.x=-.12; watch.rotation.y=-.28;
+  watch.scale.setScalar(.62);
+  watch.rotation.x=-.12; watch.rotation.y=-.28;
   let targetX=-.12,targetY=-.28, dragging=false, lastX=0,lastY=0;
   const down=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture?.(e.pointerId)};
   const move=e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;targetY+=dx*.008;targetX=Math.max(-.8,Math.min(.8,targetX+dy*.006));lastX=e.clientX;lastY=e.clientY};
