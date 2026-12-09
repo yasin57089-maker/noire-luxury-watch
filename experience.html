@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><meta name="description" content="Explore the NOIRÉ Signature timepiece in an interactive 3D atelier.">
+<title>NOIRÉ — The 3D Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.atelier-page{min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,#302719 0%,#15120e 25%,#090909 66%);isolation:isolate}
+.atelier-page:before,.atelier-page:after{content:"";position:absolute;z-index:-1;left:50%;top:51%;width:min(82vw,900px);aspect-ratio:1;border:1px solid #c9a66b20;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-18deg);box-shadow:0 0 0 35px #c9a66b08,0 0 0 85px #c9a66b05,0 0 90px #c9a66b0b}
+.atelier-page:after{width:min(62vw,680px);transform:translate(-50%,-50%) rotateX(72deg) rotateZ(28deg);border-color:#c9a66b16}
+.atelier-header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14;position:relative;z-index:2}
+.back-link{font-size:9px;letter-spacing:.16em;color:var(--gold)}
+.atelier-content{min-height:calc(100vh - 82px);padding:65px 8% 55px;display:grid;grid-template-rows:auto 1fr auto;align-items:center}
+.atelier-heading{text-align:center}
+.atelier-heading .kicker{margin-bottom:18px}
+.atelier-heading h1{font:400 clamp(48px,7vw,88px)/.9 var(--serif);margin:0}
+.atelier-heading h1 em{color:var(--gold)}
+.atelier-heading p{font-size:11px;color:var(--muted);letter-spacing:.04em;margin:18px auto 0;max-width:430px;line-height:1.9}
+.atelier-stage{width:min(100%,980px);height:min(58vh,620px);min-height:390px;margin:25px auto 15px;border:1px solid #c9a66b30;background:radial-gradient(ellipse at center,#4b3a2050,transparent 62%),linear-gradient(145deg,#17140f99,#080808cc);box-shadow:inset 0 0 100px #c9a66b0c,0 30px 100px #0009;position:relative;overflow:hidden}
+.atelier-stage:before{content:"";position:absolute;inset:12px;border:1px solid #c9a66b12;pointer-events:none;z-index:1}
+.atelier-stage canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.atelier-stage .stage-caption{bottom:22px;left:24px}
+.atelier-instructions{display:flex;justify-content:space-between;gap:20px;max-width:980px;width:100%;margin:0 auto;color:#8e877b;font-size:8px;letter-spacing:.16em}
+.atelier-instructions span:last-child{color:var(--gold)}
+@media(max-width:650px){.atelier-header{height:70px;padding:0 6%}.atelier-content{min-height:calc(100vh - 70px);padding:55px 6% 35px}.atelier-stage{height:52vh;min-height:350px;margin:25px auto}.atelier-instructions{font-size:7px;line-height:1.8}.atelier-page:before{width:130vw}.atelier-page:after{width:100vw}}
+</style>
+</head>
+<body class="atelier-page">
+<header class="atelier-header"><a class="logo" href="index.html">NOIRÉ<sup>®</sup></a><a class="back-link" href="index.html">← RETURN TO THE HOUSE</a></header>
+<main class="atelier-content">
+<div class="atelier-heading"><p class="kicker">NOIRÉ ATELIER / 001</p><h1>The art of <em>presence.</em></h1><p>Explore the Signature timepiece. Move through its form, discover the details, and experience the object from every angle.</p></div>
+<div class="atelier-stage watch-stage"><canvas id="watch-canvas" aria-label="Interactive 3D NOIRÉ Signature watch. Drag to rotate."></canvas><span class="stage-caption">SIGNATURE 01 · THREE-DIMENSIONAL STUDY</span></div>
+<div class="atelier-instructions"><span>DRAG TO ROTATE · TOUCH ENABLED</span><span>CRAFTED TO BE DISCOVERED ↗</span></div>
+</main>
+<script>window.addEventListener('load',()=>document.body.classList.add('atelier-ready'));</script>
+<script type="module" src="watch-3d.js"></script>
+</body></html>
